@@ -8,8 +8,11 @@
    - Frontend: http://localhost:5173
    - Node-RED: http://localhost:1880
 
-## Production notes
-- Place behind reverse proxy
-- Add HTTPS
-- Restrict DB exposure
-- Add auth and backups
+## Production baseline
+- Use `.env.prod.example`
+- Put Nginx behind HTTPS or add TLS termination at your edge
+- Restrict database access to the Docker network
+- Rotate secrets
+- Enable backups
+- Replace stub auth with DB-backed auth
+- Add observability and log shipping

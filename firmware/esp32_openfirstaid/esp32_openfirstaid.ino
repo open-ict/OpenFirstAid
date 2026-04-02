@@ -30,7 +30,6 @@ void registerDevice() {
     HTTPClient http;
     http.begin(registerUrl);
     http.addHeader("Content-Type", "application/json");
-
     String payload = "{\"device_id\":\"" + deviceId + "\",\"location\":\"Demo Site\",\"description\":\"Emergency button node\"}";
     http.POST(payload);
     http.end();
@@ -41,15 +40,12 @@ void sendEmergency() {
   if (WiFi.status() == WL_CONNECTED) {
     digitalWrite(ledPin, HIGH);
     beep();
-
     HTTPClient http;
     http.begin(apiUrl);
     http.addHeader("Content-Type", "application/json");
-
     String payload = "{\"device_id\":\"" + deviceId + "\",\"event_type\":\"panic_button\",\"status\":\"ALERT\",\"notes\":\"Emergency button pressed\"}";
     http.POST(payload);
     http.end();
-
     delay(1000);
     digitalWrite(ledPin, LOW);
   }
@@ -61,7 +57,6 @@ void setup() {
   pinMode(ledPin, OUTPUT);
   pinMode(buzzerPin, OUTPUT);
   digitalWrite(ledPin, LOW);
-
   connectWiFi();
   registerDevice();
 }

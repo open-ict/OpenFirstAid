@@ -13,6 +13,7 @@ def create_event(payload: EmergencyEventCreate, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="Device not registered")
 
     event = EmergencyEvent(
+        tenant_id=payload.tenant_id,
         device_id=payload.device_id,
         event_type=payload.event_type,
         status=payload.status,

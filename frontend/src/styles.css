@@ -39,3 +39,14 @@ th, td {
   border-bottom: 1px solid #eee;
   text-align: left;
 }
+
+input, button {
+  font: inherit;
+}
+
+button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}

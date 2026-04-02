@@ -13,6 +13,7 @@ def register_device(payload: DeviceRegister, db: Session = Depends(get_db)):
         return existing
 
     item = Device(
+        tenant_id=payload.tenant_id,
         device_id=payload.device_id,
         location=payload.location,
         description=payload.description,

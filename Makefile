@@ -9,3 +9,6 @@ logs:
 
 seed:
 	bash scripts/seed-demo.sh
+
+backup:
+	bash scripts/backup-db.sh
